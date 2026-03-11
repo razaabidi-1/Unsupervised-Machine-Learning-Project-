@@ -93,11 +93,38 @@ Top features by spread across cluster means:
 
 These segments indicate meaningful composition-based differentiation that can support targeted product narratives and category planning.
 
-## 7. Limitations
-- The dataset is relatively small (178 samples), which limits generalization.
-- Internal clustering metrics do not directly measure business value.
-- Feature set is chemistry-focused and excludes market/context variables (price, region, customer preference).
-- DBSCAN sensitivity to hyperparameters shows that model conclusions can shift based on configuration choices.
+## 7. Limitations and Next Steps
+
+### 7.1 Known Model Flaws and Limitations
+- **Sample Size**: The dataset contains only 178 observations, which may limit the generalization of discovered clusters to larger, real-world wine portfolios.
+- **Feature Scope**: Chemical composition alone does not capture market dynamics, customer preferences, regional reputation, or price positioning—factors critical to real product strategy.
+- **Metric Limitations**: Silhouette and Davies-Bouldin scores measure geometric properties rather than business value; a "good" statistical cluster may not align with product strategy goals.
+- **Hyperparameter Sensitivity**: Model performance is sensitive to distance metrics and hyperparameter choices. DBSCAN's eps/min_samples values significantly altered results (e.g., 30.9% noise at eps=2.2).
+- **Assumption of Convexity**: KMeans assumes roughly spherical clusters; wine chemistry may form non-convex product groups not well-captured by this assumption.
+
+### 7.2 Recommended Next Steps
+1. **Data Enrichment**
+   - Merge chemical composition with external datasets: wine pricing, customer ratings, region provenance, vintage year, and production volume.
+   - Acquire sensory evaluation scores (tasting notes, expert ratings) for validation against chemistry-based clusters.
+
+2. **Model Refinement and Comparison**
+   - Test alternative clustering algorithms resistant to convexity assumptions (Gaussian Mixture Models, Spectral Clustering, or density-based methods with optimized hyperparameters).
+   - Compare results with expert-defined wine categories (e.g., light vs. full-bodied, by region or varietal) to validate discovered clusters against domain knowledge.
+   - Perform sensitivity analysis on preprocessing steps: test alternative scaling methods (robust scaling, min-max normalization) and feature selection strategies.
+
+3. **Business Validation**
+   - Engage product strategy and sales teams to assess whether the three clusters align with current or desired market positioning.
+   - Conduct A/B testing or market research: do customer purchase patterns or satisfaction metrics correlate with the discovered chemical-based segments?
+   - Evaluate operational feasibility: can the segmentation be communicated simply to distributors and retailers?
+
+4. **Advanced Analysis**
+   - Apply hierarchical clustering dendrograms to identify optimal cut heights and explore multi-resolution segmentation.
+   - Use dimensionality reduction (t-SNE or UMAP) for interactive visualization to better understand cluster separation and identify boundary cases.
+   - Perform time-series analysis if vintage data is available; assess whether clusters are stable across production years.
+
+5. **Iterate Based on Stakeholder Feedback**
+   - Use learnings from business validation to refine the model objective (e.g., prioritize explainability if regulatory or customer transparency is critical).
+   - If the current feature set proves insufficient, revisit model selection and feature engineering to achieve greater both business relevance and statistical performance.
 
 ## 8. Next Steps / Future Work
 1. Add commercial and sensory variables (price tier, ratings, region, tasting notes) to improve business relevance.
